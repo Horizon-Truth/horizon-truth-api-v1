@@ -210,14 +210,6 @@ const sampleUrls = [
   'https://vk.com/wall123456_789'
 ];
 
-// Sample user IDs (you'll need to replace these with actual user IDs from your database)
-const sampleUserIds = [
-  'user-uuid-1',
-  'user-uuid-2',
-  'user-uuid-3',
-  'user-uuid-4'
-];
-
 
 
 async function seedHealthGameScenario() {
