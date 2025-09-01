@@ -10,6 +10,7 @@ import gameStatsRoutes from './game-stats.route';
 import gameRoutes from './game.route';
 import guestRoutes from './guest.route';
 import reportRoutes from './report.route';
+import contactRoutes from './contact-us.route';
 
 
 
@@ -22,6 +23,7 @@ export async function mainRoutes(fastify: FastifyInstance) {
   await fastify.register(gameRoutes);
   await fastify.register(guestRoutes);
   await fastify.register(reportRoutes);
+  await fastify.register(contactRoutes);
 
   await fastify.register(async (privateRoutes) => {
     privateRoutes.addHook('preHandler', authenticate);
