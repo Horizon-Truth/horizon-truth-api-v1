@@ -2,9 +2,16 @@
 import { FastifyInstance } from 'fastify';
 import { GuestController } from '../controllers/guest.controller';
 import { GuestService } from '../services/guest.service';
+import { TemporaryStorageService } from '../services/temporary-storage.service';
 
 export default async function guestRoutes(fastify: FastifyInstance) {
-  const guestController = new GuestController(new GuestService());
+  // Get the temporary storage service from Fastify instance
+  const temporaryStorageService = fastify.temporaryStorage;
+  
+  // Initialize services with proper dependencies
+  const guestService = new GuestService(temporaryStorageService);
+  const guestController = new GuestController(guestService);
+  
   // Create guest session
   fastify.post('/guest/session', async (request, reply) => {
     return guestController.createSession(request, reply);
