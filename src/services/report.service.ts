@@ -6,6 +6,7 @@ import {
     NotFoundError,
     BadRequestError
 } from '../config/errors';
+import { GeminiService } from './gemini.service';
 
 export interface CreateReportData {
     url?: string;
@@ -37,24 +38,31 @@ export interface ReportFilters {
 
 export class ReportService {
     private reportRepository: Repository<Report>;
+    private geminiService: GeminiService;
 
     constructor() {
         this.reportRepository = AppDataSource.getRepository(Report);
+        this.geminiService = new GeminiService();
     }
 
     async createReport(reportData: CreateReportData): Promise<Report> {
-        // Validate categories
+
         if (!reportData.categories || reportData.categories.length === 0) {
             throw new BadRequestError('At least one category is required');
         }
 
-        // Validate description length
         if (reportData.description.length < 10) {
             throw new BadRequestError('Description must be at least 10 characters');
         }
 
         const report = this.reportRepository.create(reportData);
-        return await this.reportRepository.save(report);
+        const savedReport = await this.reportRepository.save(report);
+
+        // if (this.shouldTriggerAIAnalysis(reportData)) {
+        await this.triggerAIAnalysis(savedReport.id);
+        // }
+
+        return savedReport;
     }
 
     async getReportById(id: string): Promise<Report> {
@@ -77,10 +85,8 @@ export class ReportService {
     ): Promise<Report> {
         const report = await this.getReportById(id);
 
-        // If updating status, set reviewer and review timestamp
         if (updateData.status && updateData.status !== report.status) {
             updateData.reviewedById = userId;
-            //   updateData.reviewedAt = new Date();
         }
 
         Object.assign(report, updateData);
@@ -124,8 +130,8 @@ export class ReportService {
 
         if (dateFrom || dateTo) {
             where.createdAt = Between(
-                dateFrom || new Date(0), // If no start date, use epoch
-                dateTo || new Date()     // If no end date, use now
+                dateFrom || new Date(0),
+                dateTo || new Date()
             );
         }
 
@@ -235,6 +241,72 @@ export class ReportService {
             .execute();
 
         return { updatedCount: result.affected || 0 };
+    }
+
+    private shouldTriggerAIAnalysis(reportData: CreateReportData): boolean {
+        const highPriorityCategories = [
+            ReportCategory.FALSE_INFORMATION,
+            ReportCategory.HARMFUL_ADVICE,
+            ReportCategory.MANIPULATED_MEDIA
+        ];
+
+        return reportData.categories.some(cat =>
+            highPriorityCategories.includes(cat as ReportCategory)
+        );
+    }
+
+    async triggerAIAnalysis(reportId: string): Promise<void> {
+        const report = await this.reportRepository.findOne({
+            where: { id: reportId }
+        });
+
+        if (!report) {
+            throw new Error('Report not found');
+        }
+
+        // Update status to indicate AI analysis in progress
+        await this.reportRepository.update(reportId, {
+            status: ReportStatus.AI_ANALYZING
+        });
+
+        try {
+            const analysis = await this.geminiService.analyzeReport({
+                description: report.description,
+                evidence: report.evidence,
+                categories: report.categories,
+                url: report.url
+            });
+
+            // Save AI analysis results
+            await this.reportRepository.update(reportId, {
+                status: ReportStatus.AI_REVIEWED,
+                aiAnalysis: analysis,
+                aiAnalysisRaw: analysis.rawResponse,
+                aiAnalyzedAt: new Date(),
+                aiAnalysisEnabled: true
+            });
+
+        } catch (error) {
+            // If AI analysis fails, revert to under_review status
+            await this.reportRepository.update(reportId, {
+                status: ReportStatus.UNDER_REVIEW,
+                aiAnalysisEnabled: false
+            });
+            console.error('AI analysis failed for report:', reportId, error);
+        }
+    }
+
+    async getReportWithAnalysis(reportId: string): Promise<Report> {
+        const report = await this.reportRepository.findOne({
+            where: { id: reportId },
+            relations: ['reviewedBy', 'category']
+        });
+
+        if (!report) {
+            throw new Error('Report not found');
+        }
+
+        return report;
     }
 }
 

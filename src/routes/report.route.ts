@@ -9,6 +9,11 @@ export default async function reportRoutes(fastify: FastifyInstance) {
       return reportController.createReport(request, reply);
     });
 
+  fastify.post('/reports/:id',
+        async (request, reply) => {
+      return reportController.triggerAIAnalysis(request, reply);
+    });
+
   fastify.get('/reports',
     // { preValidation: [authenticate] },
     async (request, reply) => {

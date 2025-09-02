@@ -15,6 +15,15 @@ export enum ReportStatus {
   UNDER_REVIEW = 'under_review',
   RESOLVED = 'resolved',
   REJECTED = 'rejected',
+  AI_ANALYZING = 'ai_analyzing', // New status
+  AI_REVIEWED = 'ai_reviewed',   // New status
+}
+
+export enum AISeverity {
+  LOW = 'low',
+  MEDIUM = 'medium',
+  HIGH = 'high',
+  CRITICAL = 'critical',
 }
 
 export enum ReportCategory {
@@ -63,6 +72,26 @@ export class Report {
     default: ReportStatus.PENDING,
   })
   status?: ReportStatus;
+
+  @Column({ type: 'boolean', default: false })
+  aiAnalysisEnabled!: boolean;
+
+  @Column({ type: 'timestamp', nullable: true })
+  aiAnalyzedAt?: Date;
+
+  @Column({ type: 'jsonb', nullable: true })
+  aiAnalysis?: {
+    severity: AISeverity;
+    confidence: number; // 0-100
+    categories: string[];
+    summary: string;
+    riskFactors: string[];
+    recommendations: string[];
+    processedAt: Date;
+  };
+
+  @Column({ type: 'text', nullable: true })
+  aiAnalysisRaw?: string; // Raw Gemini response
 
   @Column({ type: 'text', nullable: true })
   reviewerNotes?: string;

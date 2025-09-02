@@ -66,6 +66,32 @@ class ReportController {
         }
     }
 
+      async getReportAnalysis(request: FastifyRequest, reply: FastifyReply) {
+    try {
+      const { id } = request.params as { id: string };
+      const report = await reportService.getReportWithAnalysis(id);
+      
+      ans(reply, {
+        report,
+        aiAnalysis: report.aiAnalysis,
+        hasAiAnalysis: !!report.aiAnalysis
+      }, 'Report analysis retrieved', 200);
+    } catch (error: any) {
+      ans(reply, null, error.message, error.statusCode || 500, false);
+    }
+  }
+
+  async triggerAIAnalysis(request: FastifyRequest, reply: FastifyReply) {
+    try {
+      const { id } = request.params as { id: string };
+      await reportService.triggerAIAnalysis(id);
+      
+      ans(reply, null, 'AI analysis triggered successfully', 202);
+    } catch (error: any) {
+      ans(reply, null, error.message, error.statusCode || 500, false);
+    }
+  }
+
     async getReport(
         request: FastifyRequest,
         reply: FastifyReply
