@@ -7,6 +7,8 @@ import {
     BadRequestError
 } from '../config/errors';
 import { GeminiService } from './gemini.service';
+import { OpenAIService } from './openai.service';
+import { DeepSeekService } from './deepseek.service';
 
 export interface CreateReportData {
     url?: string;
@@ -38,11 +40,11 @@ export interface ReportFilters {
 
 export class ReportService {
     private reportRepository: Repository<Report>;
-    private geminiService: GeminiService;
+    private geminiService: DeepSeekService;
 
     constructor() {
         this.reportRepository = AppDataSource.getRepository(Report);
-        this.geminiService = new GeminiService();
+        this.geminiService = new DeepSeekService();
     }
 
     async createReport(reportData: CreateReportData): Promise<Report> {
