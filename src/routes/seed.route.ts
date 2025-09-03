@@ -251,24 +251,6 @@ async function seedCategories() {
   return categories;
 }
 
-const sampleUrls = [
-  "https://facebook.com/posts/miracle-cure-diabetes",
-  "https://twitter.com/user/status/1234567890",
-  "https://instagram.com/p/Cxyz123",
-  "https://whatsapp.com/group/health-news",
-  "https://youtube.com/watch?v=abc123def",
-  "https://tiktok.com/@user/video/123456",
-  "https://reddit.com/r/conspiracy/post/xyz123",
-  "https://telegram.org/channel/fake-news",
-  "https://news-site.com/fake-article",
-  "https://blogspot.com/misinformation-blog",
-  "https://medium.com/@fakeauthor/fake-story",
-  "https://linkedin.com/posts/fake-profile-123",
-  "https://pinterest.com/pin/fake-remedy",
-  "https://weibo.com/user/status/123456",
-  "https://vk.com/wall123456_789",
-];
-
 async function seedHealthGameScenario() {
   try {
     const categoryRepository = AppDataSource.getRepository(Category);
