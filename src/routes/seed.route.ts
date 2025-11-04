@@ -32,12 +32,20 @@ async function seedData() {
   const categories: any = await seedCategories();
   const healthScenarios: any = await seedHealthGameScenario();
   const socialScenarios: any = await seedSocialGameScenario();
+  const scienceScenarios:any = await seedScienceGameScenario();
+  const politicalScenarios: any = await seedPoliticalGameScenario();
+  const financialScenarios: any = await seedFinancialGameScenario();
+  const otherScenarios: any = await seedOtherGameScenario();
   const seedReportsData: any = await seedReports();
   return {
     categories,
     healthScenarios,
     socialScenarios,
     seedReportsData,
+    scienceScenarios,
+    politicalScenarios,
+    financialScenarios,
+    otherScenarios
   };
 }
 
@@ -902,7 +910,7 @@ async function seedSocialGameScenario() {
     if (!socialCategory) {
       socialCategory = categoryRepository.create({
         keyword: "social",
-        label: "Social/Medical",
+        label: "Social Issues",
         icon: "users",
         displayOrder: 2,
         isActive: true,
@@ -1337,6 +1345,1266 @@ async function seedSocialGameScenario() {
     };
   } catch (error) {
     console.error("Error seeding social scenarios:", error);
+    throw error;
+  }
+}
+
+async function seedPoliticalGameScenario() {
+  try {
+    const categoryRepository = AppDataSource.getRepository(Category);
+    const gameScenarioRepository = AppDataSource.getRepository(GameScenario);
+
+    let politicalCategory = await categoryRepository.findOne({
+      where: { keyword: "political" },
+    });
+
+    if (!politicalCategory) {
+      politicalCategory = categoryRepository.create({
+        keyword: "political",
+        label: "Political",
+        icon: "landmark",
+        displayOrder: 2,
+        isActive: true,
+      });
+      politicalCategory = await categoryRepository.save(politicalCategory);
+      console.log("Created political category");
+    } else {
+      console.log("Political category already exists");
+    }
+
+    const politicalScenarios = [
+      {
+        title: "Election Interference Claims",
+        icon: "landmark",
+        post: {
+          title: "🚨 VOTER FRAUD EVIDENCE FOUND! 🚨",
+          source: "TruePatriotNews",
+          time: "3 hours ago",
+          content: '"Explosive evidence reveals widespread election fraud in swing states. Thousands of illegal ballots counted! Mainstream media ignoring this! Share to expose the truth! Full report: patriottruth.xyz/election-fraud"',
+          likes: "25,678",
+          shares: "15,432",
+          comments: "8,901",
+        },
+        choices: [
+          {
+            id: 1,
+            icon: "balance-scale",
+            color: "green",
+            title: "Check Official Election Results",
+            description: "Verify through state election board websites",
+            isCorrect: true,
+          },
+          {
+            id: 2,
+            icon: "share",
+            color: "red",
+            title: "Share Immediately",
+            description: "Spread this important election information",
+            isCorrect: false,
+          },
+          {
+            id: 3,
+            icon: "gavel",
+            color: "blue",
+            title: "Look for Court Rulings",
+            description: "Check if courts have addressed these claims",
+            isCorrect: true,
+          },
+          {
+            id: 4,
+            icon: "newspaper",
+            color: "purple",
+            title: "Verify With Multiple Sources",
+            description: "Cross-reference with established news outlets",
+            isCorrect: true,
+          },
+        ],
+        tip: "Election fraud claims should be verified through official government channels and court records",
+        feedback: {
+          correct: "Excellent verification! Election integrity is maintained through transparent verification processes.",
+          incorrect: "Spreading unverified election claims can undermine democratic processes and public trust.",
+        },
+      },
+      {
+        title: "Policy Misinformation",
+        icon: "landmark",
+        post: {
+          title: "💸 NEW TAX WILL DESTROY MIDDLE CLASS! 💸",
+          source: "TaxWatchNetwork",
+          time: "1 day ago",
+          content: '"The new proposed bill includes a 50% tax increase on all households earning over $75k! This will bankrupt millions of families! Call your representatives NOW! Read the bill: taxalert.fake/bill123"',
+          likes: "18,945",
+          shares: "9,876",
+          comments: "5,432",
+        },
+        choices: [
+          {
+            id: 1,
+            icon: "file-contract",
+            color: "green",
+            title: "Read Actual Bill Text",
+            description: "Find the official legislation on government websites",
+            isCorrect: true,
+          },
+          {
+            id: 2,
+            icon: "exclamation-triangle",
+            color: "red",
+            title: "Panic and Share",
+            description: "Warn everyone about this devastating tax hike",
+            isCorrect: false,
+          },
+          {
+            id: 3,
+            icon: "search-dollar",
+            color: "blue",
+            title: "Check Nonpartisan Analysis",
+            description: "Look for analysis from independent budget offices",
+            isCorrect: true,
+          },
+          {
+            id: 4,
+            icon: "user-tie",
+            color: "purple",
+            title: "Verify With Legislators",
+            description: "Check official statements from bill sponsors",
+            isCorrect: true,
+          },
+        ],
+        tip: "Policy claims often exaggerate impacts; always verify through official legislative sources",
+        feedback: {
+          correct: "Great fact-checking! Understanding actual legislation prevents spreading policy misinformation.",
+          incorrect: "Exaggerated policy claims can create unnecessary panic and misinform public discourse.",
+        },
+      },
+      {
+        title: "Foreign Relations Fabrication",
+        icon: "landmark",
+        post: {
+          title: "🌍 SECRET DEAL WITH ENEMY NATION! 🌍",
+          source: "GlobalWatchReport",
+          time: "6 hours ago",
+          content: '"Leaked documents show our government making secret agreements with hostile nations! Our sovereignty is being sold out! This is treason! Full documents: globalleak.xyz/secret-deal"',
+          likes: "32,109",
+          shares: "18,765",
+          comments: "12,345",
+        },
+        choices: [
+          {
+            id: 1,
+            icon: "shield-alt",
+            color: "green",
+            title: "Check State Department",
+            description: "Verify through official diplomatic channels",
+            isCorrect: true,
+          },
+          {
+            id: 2,
+            icon: "globe",
+            color: "blue",
+            title: "Search International News",
+            description: "Check reputable international media coverage",
+            isCorrect: true,
+          },
+          {
+            id: 3,
+            icon: "retweet",
+            color: "red",
+            title: "Amplify the Leak",
+            description: "Share widely to expose the conspiracy",
+            isCorrect: false,
+          },
+          {
+            id: 4,
+            icon: "archive",
+            color: "purple",
+            title: "Verify Document Authenticity",
+            description: "Check if documents appear in official archives",
+            isCorrect: true,
+          },
+        ],
+        tip: "Diplomatic claims should be verified through official government channels and established international media",
+        feedback: {
+          correct: "Well done! Foreign policy requires careful verification through official sources.",
+          incorrect: "Unverified foreign relations claims can damage international diplomacy and national security.",
+        },
+      },
+      {
+        title: "Government Program Hoax",
+        icon: "landmark",
+        post: {
+          title: "⚠️ GOVERNMENT TRACKING YOUR PHONE! ⚠️",
+          source: "PrivacyDefenders",
+          time: "4 hours ago",
+          content: '"New government program secretly installs tracking software on all smartphones! They know your every move! Opt out now before it\'s too late! Instructions: privacysecure.fake/opt-out"',
+          likes: "27,654",
+          shares: "14,321",
+          comments: "9,876",
+        },
+        choices: [
+          {
+            id: 1,
+            icon: "search",
+            color: "green",
+            title: "Check Government Websites",
+            description: "Verify programs through official .gov sites",
+            isCorrect: true,
+          },
+          {
+            id: 2,
+            icon: "mouse-pointer",
+            color: "red",
+            title: "Click Opt-Out Link",
+            description: "Follow the instructions to protect privacy",
+            isCorrect: false,
+          },
+          {
+            id: 3,
+            icon: "user-shield",
+            color: "blue",
+            title: "Research Privacy Laws",
+            description: "Check actual legislation about surveillance",
+            isCorrect: true,
+          },
+          {
+            id: 4,
+            icon: "check-circle",
+            color: "yellow",
+            title: "Verify With Tech Experts",
+            description: "Consult cybersecurity professionals' analysis",
+            isCorrect: true,
+          },
+        ],
+        tip: "Government surveillance claims often exaggerate capabilities; verify through official privacy oversight bodies",
+        feedback: {
+          correct: "Smart verification! Privacy concerns should be addressed through legitimate channels and experts.",
+          incorrect: "False surveillance claims can create unnecessary fear and distract from real privacy issues.",
+        },
+      },
+      {
+        title: "Political Endorsement Scam",
+        icon: "landmark",
+        post: {
+          title: "🎯 CELEBRITY ENDORSES RADICAL CANDIDATE! 🎯",
+          source: "PoliticoBuzz",
+          time: "2 hours ago",
+          content: '"Famous actor just announced support for controversial candidate! "This is the change we need!" they said in exclusive interview. Read the shocking endorsement: politicobuzz.fake/endorsement"',
+          likes: "21,098",
+          shares: "11,234",
+          comments: "7,890",
+        },
+        choices: [
+          {
+            id: 1,
+            icon: "user-check",
+            color: "green",
+            title: "Check Celebrity's Social Media",
+            description: "Verify endorsement through official accounts",
+            isCorrect: true,
+          },
+          {
+            id: 2,
+            icon: "vote-yea",
+            color: "red",
+            title: "Change Voting Decision",
+            description: "Base your vote on this endorsement",
+            isCorrect: false,
+          },
+          {
+            id: 3,
+            icon: "newspaper",
+            color: "blue",
+            title: "Search Reliable News Sources",
+            description: "Check if legitimate outlets report this",
+            isCorrect: true,
+          },
+          {
+            id: 4,
+            icon: "comments",
+            color: "purple",
+            title: "Look for Candidate Response",
+            description: "Check if candidate acknowledges endorsement",
+            isCorrect: true,
+          },
+        ],
+        tip: "Political endorsements are often faked; verify through candidates' official channels and celebrities' verified accounts",
+        feedback: {
+          correct: "Excellent verification work! Fake endorsements are common tactics in political misinformation.",
+          incorrect: "Basing political decisions on unverified endorsements can lead to misinformed voting choices.",
+        },
+      }
+    ];
+
+    let createdCount = 0;
+    for (const scenarioData of politicalScenarios) {
+      const existingScenario = await gameScenarioRepository.findOne({
+        where: { title: scenarioData.title, categoryId: politicalCategory.id },
+      });
+      console.log(
+        "Checking scenario:",
+        scenarioData.title,
+        "Exists:",
+        !!existingScenario
+      );
+      if (!existingScenario) {
+        const scenario = gameScenarioRepository.create({
+          ...scenarioData,
+          categoryId: politicalCategory.id,
+        });
+        await gameScenarioRepository.save(scenario);
+        createdCount++;
+      }
+    }
+    return {
+      message: `Political scenarios seeding complete. ${createdCount} new scenarios created.`,
+    };
+  } catch (error) {
+    console.error("Error seeding political scenarios:", error);
+    throw error;
+  }
+}
+
+async function seedScienceGameScenario() {
+  try {
+    const categoryRepository = AppDataSource.getRepository(Category);
+    const gameScenarioRepository = AppDataSource.getRepository(GameScenario);
+
+    let scienceCategory = await categoryRepository.findOne({
+      where: { keyword: "science" },
+    });
+
+    if (!scienceCategory) {
+      scienceCategory = categoryRepository.create({
+        keyword: "science",
+        label: "Science/Tech",
+        icon: "flask",
+        displayOrder: 3,
+        isActive: true,
+      });
+      scienceCategory = await categoryRepository.save(scienceCategory);
+      console.log("Created science category");
+    } else {
+      console.log("Science category already exists");
+    }
+
+    const scienceScenarios = [
+      {
+        title: "AI Breakthrough Hoax",
+        icon: "flask",
+        post: {
+          title: "🤖 GROUNDBREAKING AI CAN READ MINDS! 🤖",
+          source: "TechFutureNow",
+          time: "4 hours ago",
+          content: '"Revolutionary new AI developed by secret lab can literally read your thoughts! Technology is years ahead of anything public. Big Tech trying to suppress this! Full details: futuretech.fake/ai-mind-read"',
+          likes: "34,567",
+          shares: "18,901",
+          comments: "12,345",
+        },
+        choices: [
+          {
+            id: 1,
+            icon: "graduation-cap",
+            color: "green",
+            title: "Check Peer-Reviewed Journals",
+            description: "Search scientific publications for similar research",
+            isCorrect: true,
+          },
+          {
+            id: 2,
+            icon: "brain",
+            color: "red",
+            title: "Believe the Hype",
+            description: "Accept this as the next big tech breakthrough",
+            isCorrect: false,
+          },
+          {
+            id: 3,
+            icon: "university",
+            color: "blue",
+            title: "Verify With Research Institutions",
+            description: "Check university and lab websites for announcements",
+            isCorrect: true,
+          },
+          {
+            id: 4,
+            icon: "search",
+            color: "purple",
+            title: "Look for Expert Analysis",
+            description: "Find commentary from AI researchers and neuroscientists",
+            isCorrect: true,
+          },
+        ],
+        tip: "Extraordinary AI claims should be verified through peer-reviewed research and established scientific institutions",
+        feedback: {
+          correct: "Excellent scientific skepticism! Real breakthroughs are always documented in reputable scientific literature.",
+          incorrect: "AI hype often exaggerates capabilities; always verify through scientific channels and expert analysis.",
+        },
+      },
+      {
+        title: "Climate Change Misinformation",
+        icon: "flask",
+        post: {
+          title: "❄️ SCIENTISTS ADMIT CLIMATE CHANGE IS HOAX! ❄️",
+          source: "ClimateTruthSeekers",
+          time: "1 day ago",
+          content: '"Leaked emails reveal top climate scientists admitting data was manipulated! Global warming is natural, not human-caused. Share this truth before it gets censored! Evidence: climategate.fake/emails"',
+          likes: "28,901",
+          shares: "15,678",
+          comments: "9,876",
+        },
+        choices: [
+          {
+            id: 1,
+            icon: "chart-line",
+            color: "green",
+            title: "Check Scientific Consensus",
+            description: "Review position statements from major scientific organizations",
+            isCorrect: true,
+          },
+          {
+            id: 2,
+            icon: "retweet",
+            color: "red",
+            title: "Share the Revelation",
+            description: "Spread this important climate truth",
+            isCorrect: false,
+          },
+          {
+            id: 3,
+            icon: "book",
+            color: "blue",
+            title: "Review Climate Data",
+            description: "Examine data from NASA, NOAA, and other scientific agencies",
+            isCorrect: true,
+          },
+          {
+            id: 4,
+            icon: "users",
+            color: "purple",
+            title: "Check Multiple Research Papers",
+            description: "Look at recent peer-reviewed climate studies",
+            isCorrect: true,
+          },
+        ],
+        tip: "Climate science is based on extensive peer-reviewed research and data from multiple independent sources",
+        feedback: {
+          correct: "Well done! Climate science relies on massive datasets and global scientific consensus.",
+          incorrect: "Climate misinformation often cites isolated incidents while ignoring overwhelming scientific evidence.",
+        },
+      },
+      {
+        title: "Medical Breakthrough Scam",
+        icon: "flask",
+        post: {
+          title: "💊 MIRACLE PILL REVERSES AGING! 💊",
+          source: "LongevityBreakthrough",
+          time: "8 hours ago",
+          content: '"Scientists discover natural compound that reverses cellular aging! Add 20 years to your life! Big Pharma trying to ban it. Limited supply available! Order: youthpill.fake/buy-now"',
+          likes: "45,678",
+          shares: "23,456",
+          comments: "15,789",
+        },
+        choices: [
+          {
+            id: 1,
+            icon: "file-medical-alt",
+            color: "green",
+            title: "Check Clinical Trials",
+            description: "Search clinical trial databases for the compound",
+            isCorrect: true,
+          },
+          {
+            id: 2,
+            icon: "shopping-cart",
+            color: "red",
+            title: "Purchase Immediately",
+            description: "Buy before supplies run out",
+            isCorrect: false,
+          },
+          {
+            id: 3,
+            icon: "microscope",
+            color: "blue",
+            title: "Verify Research Paper",
+            description: "Find the original study in scientific journals",
+            isCorrect: true,
+          },
+          {
+            id: 4,
+            icon: "user-md",
+            color: "purple",
+            title: "Consult Medical Professionals",
+            description: "Ask doctors about legitimate anti-aging research",
+            isCorrect: true,
+          },
+        ],
+        tip: "Legitimate medical breakthroughs go through rigorous clinical trials and peer review before being marketed",
+        feedback: {
+          correct: "Smart verification! Real medical advances are thoroughly tested and documented in scientific literature.",
+          incorrect: "Miracle cure scams often exploit people's health concerns while bypassing scientific validation.",
+        },
+      },
+      {
+        title: "Tech Security Scare",
+        icon: "flask",
+        post: {
+          title: "🔓 MAJOR SECURITY FLAW IN ALL SMARTPHONES! 🔓",
+          source: "CyberSecurityAlert",
+          time: "3 hours ago",
+          content: '"Critical vulnerability allows hackers to access everything on your phone! Update to this unofficial patch immediately before your data is stolen! Download: securitypatch.fake/update"',
+          likes: "39,012",
+          shares: "21,345",
+          comments: "14,567",
+        },
+        choices: [
+          {
+            id: 1,
+            icon: "mobile-alt",
+            color: "green",
+            title: "Check Official Security Updates",
+            description: "Verify through phone manufacturer's official channels",
+            isCorrect: true,
+          },
+          {
+            id: 2,
+            icon: "download",
+            color: "red",
+            title: "Download the Patch",
+            description: "Install the update to protect your device",
+            isCorrect: false,
+          },
+          {
+            id: 3,
+            icon: "shield-alt",
+            color: "blue",
+            title: "Research Security Advisories",
+            description: "Check official cybersecurity organization alerts",
+            isCorrect: true,
+          },
+          {
+            id: 4,
+            icon: "bug",
+            color: "purple",
+            title: "Verify Vulnerability Reports",
+            description: "Look for CVE entries or security researcher analysis",
+            isCorrect: true,
+          },
+        ],
+        tip: "Security updates should only come from official manufacturer channels; unofficial patches may contain malware",
+        feedback: {
+          correct: "Excellent security awareness! Always verify security threats through official channels and trusted experts.",
+          incorrect: "Unofficial security patches can be malware in disguise; always use official update mechanisms.",
+        },
+      },
+      {
+        title: "Space Discovery Fabrication",
+        icon: "flask",
+        post: {
+          title: "🪐 NASA HIDING ALIEN LIFE ON MARS! 🪐",
+          source: "SpaceRevealed",
+          time: "6 hours ago",
+          content: '"Mars rover photos clearly show alien artifacts and structures! NASA airbrushing them out of public images. Proof they know about extraterrestrial life! Evidence: spaceproof.fake/aliens"',
+          likes: "52,345",
+          shares: "28,901",
+          comments: "18,765",
+        },
+        choices: [
+          {
+            id: 1,
+            icon: "satellite",
+            color: "green",
+            title: "Check NASA Official Images",
+            description: "Verify through NASA\'s public image databases",
+            isCorrect: true,
+          },
+          {
+            id: 2,
+            icon: "user-astronaut",
+            color: "red",
+            title: "Share the Discovery",
+            description: "Spread this incredible alien evidence",
+            isCorrect: false,
+          },
+          {
+            id: 3,
+            icon: "search",
+            color: "blue",
+            title: "Consult Planetary Scientists",
+            description: "Look for expert analysis of the claims",
+            isCorrect: true,
+          },
+          {
+            id: 4,
+            icon: "images",
+            color: "purple",
+            title: "Analyze Image Metadata",
+            description: "Check if images are authentic and unaltered",
+            isCorrect: true,
+          },
+        ],
+        tip: "Space discoveries are documented through scientific processes and published in peer-reviewed journals",
+        feedback: {
+          correct: "Great scientific approach! Space exploration findings go through rigorous verification before announcement.",
+          incorrect: "Alien life claims often misinterpret natural formations and ignore the scientific process of discovery.",
+        },
+      }
+    ];
+
+    let createdCount = 0;
+    for (const scenarioData of scienceScenarios) {
+      const existingScenario = await gameScenarioRepository.findOne({
+        where: { title: scenarioData.title, categoryId: scienceCategory.id },
+      });
+      console.log(
+        "Checking scenario:",
+        scenarioData.title,
+        "Exists:",
+        !!existingScenario
+      );
+      if (!existingScenario) {
+        const scenario = gameScenarioRepository.create({
+          ...scenarioData,
+          categoryId: scienceCategory.id,
+        });
+        await gameScenarioRepository.save(scenario);
+        createdCount++;
+      }
+    }
+    return {
+      message: `Science scenarios seeding complete. ${createdCount} new scenarios created.`,
+    };
+  } catch (error) {
+    console.error("Error seeding science scenarios:", error);
+    throw error;
+  }
+}
+
+async function seedFinancialGameScenario() {
+  try {
+    const categoryRepository = AppDataSource.getRepository(Category);
+    const gameScenarioRepository = AppDataSource.getRepository(GameScenario);
+
+    let financialCategory = await categoryRepository.findOne({
+      where: { keyword: "financial" },
+    });
+
+    if (!financialCategory) {
+      financialCategory = categoryRepository.create({
+        keyword: "financial",
+        label: "Financial",
+        icon: "dollar-sign",
+        displayOrder: 5,
+        isActive: true,
+      });
+      financialCategory = await categoryRepository.save(financialCategory);
+      console.log("Created financial category");
+    } else {
+      console.log("Financial category already exists");
+    }
+
+    const financialScenarios = [
+      {
+        title: "Cryptocurrency Investment Scam",
+        icon: "dollar-sign",
+        post: {
+          title: "🚀 GET RICH QUICK WITH NEW CRYPTO! 🚀",
+          source: "CryptoWealthPro",
+          time: "2 hours ago",
+          content: '"New cryptocurrency will 1000X in next month! Early investors becoming millionaires! Limited time to buy before it explodes! Don\'t miss out! Invest now: mooncrypto.scam/invest"',
+          likes: "23,456",
+          shares: "12,345",
+          comments: "8,901",
+        },
+        choices: [
+          {
+            id: 1,
+            icon: "search",
+            color: "green",
+            title: "Research Legitimate Exchanges",
+            description: "Check if the crypto is listed on reputable platforms",
+            isCorrect: true,
+          },
+          {
+            id: 2,
+            icon: "money-bill-wave",
+            color: "red",
+            title: "Invest Immediately",
+            description: "Put money in before the price increases",
+            isCorrect: false,
+          },
+          {
+            id: 3,
+            icon: "shield-alt",
+            color: "blue",
+            title: "Check Regulatory Warnings",
+            description: "Look for SEC or financial regulator alerts",
+            isCorrect: true,
+          },
+          {
+            id: 4,
+            icon: "chart-line",
+            color: "purple",
+            title: "Verify White Paper & Team",
+            description: "Research the project's documentation and developers",
+            isCorrect: true,
+          },
+        ],
+        tip: "Legitimate cryptocurrency investments have transparent documentation and are listed on regulated exchanges",
+        feedback: {
+          correct: "Excellent due diligence! Always research crypto projects thoroughly and verify through official channels.",
+          incorrect: "Cryptocurrency scams often use urgency and guaranteed returns to lure unsuspecting investors.",
+        },
+      },
+      {
+        title: "Banking System Collapse Hoax",
+        icon: "dollar-sign",
+        post: {
+          title: "💸 BANKING COLLAPSE IMMINENT! 💸",
+          source: "FinancialAlertNews",
+          time: "5 hours ago",
+          content: '"Major banks about to fail! Withdraw your money NOW before it\'s too late! Government bailouts won\'t save you this time! Emergency instructions: banksafe.fake/withdraw"',
+          likes: "31,234",
+          shares: "18,765",
+          comments: "12,345",
+        },
+        choices: [
+          {
+            id: 1,
+            icon: "university",
+            color: "green",
+            title: "Check FDIC Insurance",
+            description: "Verify bank deposits are insured up to $250,000",
+            isCorrect: true,
+          },
+          {
+            id: 2,
+            icon: "running",
+            color: "red",
+            title: "Withdraw All Funds",
+            description: "Get your money out of the banking system immediately",
+            isCorrect: false,
+          },
+          {
+            id: 3,
+            icon: "newspaper",
+            color: "blue",
+            title: "Verify With Financial News",
+            description: "Check reputable financial media for bank stability reports",
+            isCorrect: true,
+          },
+          {
+            id: 4,
+            icon: "balance-scale",
+            color: "purple",
+            title: "Consult Banking Regulators",
+            description: "Check Federal Reserve or OCC statements",
+            isCorrect: true,
+          },
+        ],
+        tip: "Banking system stability is monitored by multiple regulatory agencies; panic withdrawals can create self-fulfilling prophecies",
+        feedback: {
+          correct: "Smart financial awareness! Banking systems have multiple safeguards and regulatory oversight.",
+          incorrect: "Bank panic misinformation can trigger unnecessary financial instability and put your money at greater risk.",
+        },
+      },
+      {
+        title: "Fake Stock Market Tip",
+        icon: "dollar-sign",
+        post: {
+          title: "📈 INSIDER STOCK TIP - 500% GAINS! 📈",
+          source: "WallStreetInsiderPro",
+          time: "1 hour ago",
+          content: '"Small biotech stock about to skyrocket! FDA approval coming tomorrow! Get in now before the news breaks! This is your chance to get rich! Buy: stocktip.fake/trade"',
+          likes: "19,876",
+          shares: "9,876",
+          comments: "6,543",
+        },
+        choices: [
+          {
+            id: 1,
+            icon: "chart-bar",
+            color: "green",
+            title: "Check SEC Filings",
+            description: "Verify company announcements through EDGAR database",
+            isCorrect: true,
+          },
+          {
+            id: 2,
+            icon: "tachometer-alt",
+            color: "red",
+            title: "Buy Stock Immediately",
+            description: "Purchase shares before the price increases",
+            isCorrect: false,
+          },
+          {
+            id: 3,
+            icon: "file-medical-alt",
+            color: "blue",
+            title: "Research FDA Database",
+            description: "Check official FDA drug approval status",
+            isCorrect: true,
+          },
+          {
+            id: 4,
+            icon: "gavel",
+            color: "purple",
+            title: "Verify Insider Trading Laws",
+            description: "Understand legal implications of insider information",
+            isCorrect: true,
+          },
+        ],
+        tip: "Legitimate stock tips are illegal if based on non-public information; always verify through official regulatory filings",
+        feedback: {
+          correct: "Excellent financial literacy! Real investment research relies on official filings and regulatory compliance.",
+          incorrect: "Acting on unverified stock tips can constitute illegal insider trading and often leads to significant losses.",
+        },
+      },
+      {
+        title: "Real Estate Investment Scam",
+        icon: "dollar-sign",
+        post: {
+          title: "🏠 GUARANTEED 20% REAL ESTATE RETURNS! 🏠",
+          source: "PropertyWealthGurus",
+          time: "3 days ago",
+          content: '"Exclusive real estate deal returns 20% annually guaranteed! No risk! Limited partnership spots available. Minimum investment $50,000. Secure your spot: propertyfund.scam/invest"',
+          likes: "27,890",
+          shares: "14,567",
+          comments: "9,012",
+        },
+        choices: [
+          {
+            id: 1,
+            icon: "file-contract",
+            color: "green",
+            title: "Verify SEC Registration",
+            description: "Check if investment is registered with securities regulators",
+            isCorrect: true,
+          },
+          {
+            id: 2,
+            icon: "hand-holding-usd",
+            color: "red",
+            title: "Invest Life Savings",
+            description: "Put all your money in this guaranteed opportunity",
+            isCorrect: false,
+          },
+          {
+            id: 3,
+            icon: "search-dollar",
+            color: "blue",
+            title: "Research Property Records",
+            description: "Verify actual property ownership and values",
+            isCorrect: true,
+          },
+          {
+            id: 4,
+            icon: "user-tie",
+            color: "purple",
+            title: "Consult Financial Advisor",
+            description: "Get independent professional advice",
+            isCorrect: true,
+          },
+        ],
+        tip: "No investment can guarantee returns without risk; legitimate real estate investments are properly registered and documented",
+        feedback: {
+          correct: "Smart investment verification! All legitimate investments have proper regulatory registration and transparent documentation.",
+          incorrect: "Guaranteed high-return investments are almost always scams; legitimate investments always carry some risk.",
+        },
+      },
+      {
+        title: "Social Security Scare Tactics",
+        icon: "dollar-sign",
+        post: {
+          title: "👵 SOCIAL SECURITY GOING BANKRUPT! 👵",
+          source: "RetirementAlert",
+          time: "1 day ago",
+          content: '"Social Security trust fund emptying next year! No more benefits for retirees! Government hiding this crisis! Protect your future: retirementfix.fake/plan"',
+          likes: "42,345",
+          shares: "25,678",
+          comments: "18,901",
+        },
+        choices: [
+          {
+            id: 1,
+            icon: "landmark",
+            color: "green",
+            title: "Check SSA Official Reports",
+            description: "Verify through Social Security Administration trustees report",
+            isCorrect: true,
+          },
+          {
+            id: 2,
+            icon: "exclamation-triangle",
+            color: "red",
+            title: "Panic and Spread Warning",
+            description: "Alert all retirees about this emergency",
+            isCorrect: false,
+          },
+          {
+            id: 3,
+            icon: "chart-pie",
+            color: "blue",
+            title: "Research Trust Fund Status",
+            description: "Examine actual financial projections and timelines",
+            isCorrect: true,
+          },
+          {
+            id: 4,
+            icon: "balance-scale",
+            color: "purple",
+            title: "Verify With Economic Experts",
+            description: "Check analysis from reputable economic institutions",
+            isCorrect: true,
+          },
+        ],
+        tip: "Social Security's financial status is publicly reported annually; sudden collapse claims are politically motivated misinformation",
+        feedback: {
+          correct: "Excellent fact-checking! Social Security's financial status is transparently reported and has multiple funding options.",
+          incorrect: "Social Security scare tactics often exaggerate financial challenges to push privatization or other political agendas.",
+        },
+      }
+    ];
+
+    let createdCount = 0;
+    for (const scenarioData of financialScenarios) {
+      const existingScenario = await gameScenarioRepository.findOne({
+        where: { title: scenarioData.title, categoryId: financialCategory.id },
+      });
+      console.log(
+        "Checking scenario:",
+        scenarioData.title,
+        "Exists:",
+        !!existingScenario
+      );
+      if (!existingScenario) {
+        const scenario = gameScenarioRepository.create({
+          ...scenarioData,
+          categoryId: financialCategory.id,
+        });
+        await gameScenarioRepository.save(scenario);
+        createdCount++;
+      }
+    }
+    return {
+      message: `Financial scenarios seeding complete. ${createdCount} new scenarios created.`,
+    };
+  } catch (error) {
+    console.error("Error seeding financial scenarios:", error);
+    throw error;
+  }
+}
+
+async function seedOtherGameScenario() {
+  try {
+    const categoryRepository = AppDataSource.getRepository(Category);
+    const gameScenarioRepository = AppDataSource.getRepository(GameScenario);
+
+    let otherCategory = await categoryRepository.findOne({
+      where: { keyword: "other" },
+    });
+
+    if (!otherCategory) {
+      otherCategory = categoryRepository.create({
+        keyword: "other",
+        label: "Other",
+        icon: "question-circle",
+        displayOrder: 6,
+        isActive: true,
+      });
+      otherCategory = await categoryRepository.save(otherCategory);
+      console.log("Created other category");
+    } else {
+      console.log("Other category already exists");
+    }
+
+    const otherScenarios = [
+      {
+        title: "Missing Person Hoax",
+        icon: "question-circle",
+        post: {
+          title: "🚨 URGENT: CHILD MISSING IN YOUR AREA! 🚨",
+          source: "CommunityAlertNetwork",
+          time: "45 minutes ago",
+          content: '"8-year-old girl missing since this morning! Last seen near downtown area. Shares needed urgently! Police not responding quickly enough! Contact: 555-0123 (fake number). Share to save a life!"',
+          likes: "67,890",
+          shares: "45,678",
+          comments: "23,456",
+        },
+        choices: [
+          {
+            id: 1,
+            icon: "shield-alt",
+            color: "green",
+            title: "Verify With Police Department",
+            description: "Check official police missing persons reports",
+            isCorrect: true,
+          },
+          {
+            id: 2,
+            icon: "retweet",
+            color: "red",
+            title: "Share Immediately",
+            description: "Spread the alert to help find the child",
+            isCorrect: false,
+          },
+          {
+            id: 3,
+            icon: "search",
+            color: "blue",
+            title: "Reverse Image Search",
+            description: "Check if photos are stolen from other sources",
+            isCorrect: true,
+          },
+          {
+            id: 4,
+            icon: "exclamation-triangle",
+            color: "purple",
+            title: "Check Amber Alert Status",
+            description: "Verify through official emergency alert systems",
+            isCorrect: true,
+          },
+        ],
+        tip: "Missing person alerts should always be verified through official law enforcement channels; hoaxes waste resources and cause unnecessary panic",
+        feedback: {
+          correct: "Excellent verification! Real missing person cases are handled through official police channels and Amber Alert systems.",
+          incorrect: "Sharing unverified missing person alerts can overwhelm emergency services and distract from real cases.",
+        },
+      },
+      {
+        title: "Natural Disaster Misinformation",
+        icon: "question-circle",
+        post: {
+          title: "🌪️ MASSIVE HURRICANE HEADING YOUR WAY! 🌪️",
+          source: "WeatherEmergencyAlert",
+          time: "2 hours ago",
+          content: '"Category 5 hurricane confirmed to hit coastal areas tomorrow! Mandatory evacuations being ordered! Stock up on supplies NOW! Official updates: weatheremergency.fake/tracker"',
+          likes: "38,901",
+          shares: "27,654",
+          comments: "15,432",
+        },
+        choices: [
+          {
+            id: 1,
+            icon: "cloud-sun",
+            color: "green",
+            title: "Check National Weather Service",
+            description: "Verify through official meteorological agencies",
+            isCorrect: true,
+          },
+          {
+            id: 2,
+            icon: "car-side",
+            color: "red",
+            title: "Evacuate Immediately",
+            description: "Leave your home without verification",
+            isCorrect: false,
+          },
+          {
+            id: 3,
+            icon: "broadcast-tower",
+            color: "blue",
+            title: "Monitor Local Emergency Services",
+            description: "Check police and fire department announcements",
+            isCorrect: true,
+          },
+          {
+            id: 4,
+            icon: "satellite-dish",
+            color: "purple",
+            title: "Verify Radar and Satellite Data",
+            description: "Check real-time weather tracking from official sources",
+            isCorrect: true,
+          },
+        ],
+        tip: "Weather emergencies should be verified through National Weather Service and local emergency management officials",
+        feedback: {
+          correct: "Smart emergency preparedness! Always verify disaster information through official meteorological and emergency services.",
+          incorrect: "False disaster warnings can cause unnecessary panic, traffic congestion, and strain on emergency resources.",
+        },
+      },
+      {
+        title: "Celebrity Death Hoax",
+        icon: "question-circle",
+        post: {
+          title: "😢 BREAKING: BELOVED ACTOR FOUND DEAD! 😢",
+          source: "EntertainmentBuzzNow",
+          time: "3 hours ago",
+          content: '"Famous movie star tragically passed away in their sleep. Family confirms the news. Tributes pouring in from co-stars. More details: celebritynews.fake/breaking"',
+          likes: "89,012",
+          shares: "56,789",
+          comments: "34,567",
+        },
+        choices: [
+          {
+            id: 1,
+            icon: "user-check",
+            color: "green",
+            title: "Check Official Social Media",
+            description: "Verify through celebrity's verified accounts",
+            isCorrect: true,
+          },
+          {
+            id: 2,
+            icon: "pray",
+            color: "red",
+            title: "Post Tribute Immediately",
+            description: "Share condolences and memories",
+            isCorrect: false,
+          },
+          {
+            id: 3,
+            icon: "newspaper",
+            color: "blue",
+            title: "Verify With Reputable Media",
+            description: "Check established news outlets for confirmation",
+            isCorrect: true,
+          },
+          {
+            id: 4,
+            icon: "theater-masks",
+            color: "purple",
+            title: "Contact Publicist or Studio",
+            description: "Look for official statements from representatives",
+            isCorrect: true,
+          },
+        ],
+        tip: "Celebrity death reports should be confirmed through official representatives and established news organizations",
+        feedback: {
+          correct: "Excellent verification! Real celebrity deaths are always confirmed through official channels and reputable media.",
+          incorrect: "Celebrity death hoaxes are common and can cause distress to fans and family members.",
+        },
+      },
+      {
+        title: "Product Recall Scam",
+        icon: "question-circle",
+        post: {
+          title: "⚠️ DANGEROUS PRODUCT RECALL - CHECK YOUR HOME! ⚠️",
+          source: "ConsumerSafetyWatch",
+          time: "1 day ago",
+          content: '"Popular household product found to contain toxic chemicals! Immediate recall issued. Check if you own this dangerous item and get compensation! Claim here: productsafety.fake/recall"',
+          likes: "47,890",
+          shares: "32,109",
+          comments: "18,765",
+        },
+        choices: [
+          {
+            id: 1,
+            icon: "shopping-cart",
+            color: "green",
+            title: "Check CPSC Website",
+            description: "Verify through Consumer Product Safety Commission",
+            isCorrect: true,
+          },
+          {
+            id: 2,
+            icon: "trash-alt",
+            color: "red",
+            title: "Discard Product Immediately",
+            description: "Throw away the potentially dangerous item",
+            isCorrect: false,
+          },
+          {
+            id: 3,
+            icon: "industry",
+            color: "blue",
+            title: "Contact Manufacturer Directly",
+            description: "Verify recall through company's official website",
+            isCorrect: true,
+          },
+          {
+            id: 4,
+            icon: "file-invoice-dollar",
+            color: "purple",
+            title: "Research Legitimate Compensation",
+            description: "Check for real class action lawsuits or settlements",
+            isCorrect: true,
+          },
+        ],
+        tip: "Product recalls are officially announced through government safety agencies and manufacturer websites",
+        feedback: {
+          correct: "Great consumer awareness! Real product recalls are always documented through official government and manufacturer channels.",
+          incorrect: "Fake recall scams often try to collect personal information or sell unnecessary replacement products.",
+        },
+      },
+      {
+        title: "Historical Conspiracy Theory",
+        icon: "question-circle",
+        post: {
+          title: "📚 HISTORY BOOKS ARE LYING TO YOU! 📚",
+          source: "TrueHistoryUncovered",
+          time: "1 week ago",
+          content: '"Explosive new evidence proves major historical event never happened! Documents reveal massive cover-up by academic establishment. The truth they don\'t want you to know: realhistory.fake/revealed"',
+          likes: "123,456",
+          shares: "89,012",
+          comments: "67,890",
+        },
+        choices: [
+          {
+            id: 1,
+            icon: "university",
+            color: "green",
+            title: "Check Academic Sources",
+            description: "Verify through reputable historical institutions",
+            isCorrect: true,
+          },
+          {
+            id: 2,
+            icon: "eye-slash",
+            color: "red",
+            title: "Accept as Hidden Truth",
+            description: "Believe the establishment is covering up reality",
+            isCorrect: false,
+          },
+          {
+            id: 3,
+            icon: "archive",
+            color: "blue",
+            title: "Research Primary Sources",
+            description: "Examine original documents and evidence",
+            isCorrect: true,
+          },
+          {
+            id: 4,
+            icon: "graduation-cap",
+            color: "purple",
+            title: "Consult Historical Experts",
+            description: "Look for analysis from qualified historians",
+            isCorrect: true,
+          },
+        ],
+        tip: "Historical claims should be supported by primary source evidence and peer-reviewed academic research",
+        feedback: {
+          correct: "Excellent historical methodology! Real historical research relies on verifiable evidence and academic rigor.",
+          incorrect: "Historical conspiracy theories often ignore established evidence and legitimate scholarly consensus.",
+        },
+      }
+    ];
+
+    let createdCount = 0;
+    for (const scenarioData of otherScenarios) {
+      const existingScenario = await gameScenarioRepository.findOne({
+        where: { title: scenarioData.title, categoryId: otherCategory.id },
+      });
+      console.log(
+        "Checking scenario:",
+        scenarioData.title,
+        "Exists:",
+        !!existingScenario
+      );
+      if (!existingScenario) {
+        const scenario = gameScenarioRepository.create({
+          ...scenarioData,
+          categoryId: otherCategory.id,
+        });
+        await gameScenarioRepository.save(scenario);
+        createdCount++;
+      }
+    }
+    return {
+      message: `Other scenarios seeding complete. ${createdCount} new scenarios created.`,
+    };
+  } catch (error) {
+    console.error("Error seeding other scenarios:", error);
     throw error;
   }
 }
