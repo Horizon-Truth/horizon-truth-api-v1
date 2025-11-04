@@ -6,7 +6,7 @@
   "scripts": {
     "build": "tsc",
     "dev": "ts-node-dev --respawn --transpile-only src/app.ts",
-    "start": "node dist/server.js",
+    "start": "node dist/app.js",
     "typeorm": "typeorm-ts-node-commonjs"
   },
   "keywords": [],
