@@ -12,6 +12,7 @@ import guestRoutes from './guest.route';
 import reportRoutes from './report.route';
 import contactRoutes from './contact-us.route';
 import subscriptionRoutes from './subscription.route';
+import feedbackRoutes from './feedback.route';
 
 
 
@@ -26,6 +27,7 @@ export async function mainRoutes(fastify: FastifyInstance) {
   await fastify.register(reportRoutes);
   await fastify.register(contactRoutes);
   await fastify.register(subscriptionRoutes);
+  await fastify.register(feedbackRoutes);
 
   await fastify.register(async (privateRoutes) => {
     privateRoutes.addHook('preHandler', authenticate);
